@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f4f5fb">
+<title>Animated Active Sidebar UI Upgrade</title>
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<main class="page">
+  <header class="hero">
+    <h1>ANIMATED ACTIVE SIDEBAR<br>UI UPGRADE</h1>
+    <p>HTML | CSS | JS</p>
+  </header>
+
+  <section class="comparison">
+    <article class="demo-card">
+      <h2>BASIC ACTIVE SIDEBAR</h2>
+      <aside class="sidebar basic-sidebar" aria-label="Basic sidebar">
+        <div class="brand">
+          <span class="brand-icon">&lt;/&gt;</span><strong>MyApp</strong>
+          <button class="collapse-btn" type="button" aria-label="Collapse basic sidebar">‹</button>
+        </div>
+        <nav class="menu basic-menu" aria-label="Basic app navigation">
+          <button class="menu-item active" data-page="Dashboard"><span class="menu-icon" data-icon="dashboard"></span><span>Dashboard</span></button>
+          <button class="menu-item" data-page="Analytics"><span class="menu-icon" data-icon="analytics"></span><span>Analytics</span></button>
+          <button class="menu-item" data-page="Users"><span class="menu-icon" data-icon="users"></span><span>Users</span></button>
+          <button class="menu-item" data-page="Payments"><span class="menu-icon" data-icon="payments"></span><span>Payments</span></button>
+          <button class="menu-item" data-page="Downloads"><span class="menu-icon" data-icon="downloads"></span><span>Downloads</span></button>
+          <button class="menu-item" data-page="Settings"><span class="menu-icon" data-icon="settings"></span><span>Settings</span></button>
+        </nav>
+        <div class="profile">
+          <div class="avatar"><span>♙</span></div>
+          <div class="profile-copy"><strong>Alex Morgan</strong><small>Administrator</small></div>
+          <span class="profile-arrow">›</span>
+        </div>
+      </aside>
+    </article>
+
+    <article class="demo-card">
+      <h2>PREMIUM ACTIVE SIDEBAR</h2>
+      <aside class="sidebar premium-sidebar" id="premiumSidebar" aria-label="Premium sidebar">
+        <div class="brand">
+          <span class="brand-icon">&lt;/&gt;</span><strong>MyApp</strong>
+          <button class="collapse-btn premium-collapse" type="button" aria-label="Collapse premium sidebar" aria-pressed="false">◧</button>
+        </div>
+        <nav class="menu premium-menu" aria-label="Premium app navigation">
+          <span class="active-pill" id="activePill"></span>
+          <button class="menu-item active" data-page="Dashboard"><span class="menu-icon" data-icon="dashboard"></span><span>Dashboard</span><span class="item-arrow">›</span></button>
+          <button class="menu-item" data-page="Analytics"><span class="menu-icon" data-icon="analytics"></span><span>Analytics</span><span class="item-arrow">›</span></button>
+          <button class="menu-item" data-page="Users"><span class="menu-icon" data-icon="users"></span><span>Users</span><span class="item-arrow">›</span></button>
+          <button class="menu-item" data-page="Payments"><span class="menu-icon" data-icon="payments"></span><span>Payments</span><span class="item-arrow">›</span></button>
+          <button class="menu-item" data-page="Downloads"><span class="menu-icon" data-icon="downloads"></span><span>Downloads</span><span class="item-arrow">›</span></button>
+          <button class="menu-item" data-page="Settings"><span class="menu-icon" data-icon="settings"></span><span>Settings</span><span class="item-arrow">›</span></button>
+        </nav>
+        <div class="profile">
+          <div class="avatar"><span>♙</span></div>
+          <div class="profile-copy"><strong>Alex Morgan</strong><small>Administrator</small></div>
+          <span class="profile-arrow">›</span>
+        </div>
+        <div class="appearance">
+          <span class="appearance-icon">☷</span><strong>Appearance</strong>
+          <div class="theme-switch" role="group" aria-label="Choose appearance">
+            <button class="theme-btn active" type="button" data-theme="light" aria-label="Light theme" aria-pressed="true">☼</button>
+            <button class="theme-btn" type="button" data-theme="dark" aria-label="Dark theme" aria-pressed="false">☾</button>
+          </div>
+        </div>
+      </aside>
+    </article>
+  </section>
+
+  <div class="follow">FOLLOW FOR MORE UI INSPIRATION</div>
+
+  <section class="code-panels" aria-label="Code previews">
+    <article class="code-panel">
+      <div class="code-head"><span class="traffic"><i></i><i></i><i></i></span>HTML</div>
+      <pre><code>&lt;aside class="sidebar premium-sidebar"&gt;
+  &lt;nav class="menu premium-menu"&gt;
+    &lt;span class="active-pill"&gt;&lt;/span&gt;
+    &lt;button class="menu-item active"&gt;
+      &lt;svg data-lucide="layout-dashboard"&gt;&lt;/svg&gt;
+      &lt;span&gt;Dashboard&lt;/span&gt;
+      &lt;span class="item-arrow"&gt;&lt;/span&gt;
+    &lt;/button&gt;
+  &lt;/nav&gt;
+  &lt;div class="profile"&gt;...&lt;/div&gt;
+  &lt;div class="theme-switch"&gt;...&lt;/div&gt;
+&lt;/aside&gt;
+&lt;svg class="svg-defs"&gt;
+  &lt;filter id="gooey-effect"&gt;
+    &lt;feGaussianBlur stdDeviation="10" /&gt;
+  &lt;/filter&gt;
+&lt;/svg&gt;</code></pre>
+    </article>
+    <article class="code-panel">
+      <div class="code-head"><span class="traffic"><i></i><i></i><i></i></span>CSS</div>
+      <pre><code>.menu-item {
+  gap: 14px;
+  border-radius: 30px;
+  color: #53627c;
+  background: transparent;
+}
+.menu-item svg {
+  width: 21px;
+  height: 21px;
+}
+.premium-menu .active-pill {
+  background: var(--pill-gradient);
+  box-shadow: 0 5px 18px var(--pill-glow);
+  will-change: transform, border-radius;
+  isolation: isolate;
+  filter: url(#gooey-effect);
+}
+.premium-menu .menu-item.active {
+  color: #ffffff;
+}
+.premium-sidebar.dark-mode .premium-menu .active-pill {
+  background: linear-gradient(135deg,#a78bfa,#8b5cf6,#6d28d9);
+}</code></pre>
+    </article>
+    <article class="code-panel code-wide">
+      <div class="code-head"><span class="traffic"><i></i><i></i><i></i></span>JavaScript</div>
+      <pre><code>pill.classList.remove("is-moving");
+void pill.offsetWidth;
+pill.classList.add("is-moving");
+pill.style.transform = `translateY(${offset}px)`;</code></pre>
+    </article>
+  </section>
+</main>
+<script src="js/app.js"></script>
+</body>
+</html>
